@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Website</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: #fff;
+            text-align: center;
+        }
+
+        header {
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .dynamic-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        /* Carousel */
+        .carousel {
+            position: relative;
+            max-width: 100%;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .carousel img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: none;
+        }
+
+        .carousel img.active {
+            display: block;
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            font-size: 20px;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding: 10px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .carousel img {
+                height: 220px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Venkatesh Saraf</h1>
+    <h3>PRN: 1012412130</h3>
+</header>
+
+<div class="container">
+
+    <div class="dynamic-box" id="dynamicContent">
+        Loading...
+    </div>
+
+    <div class="carousel">
+        <img src="https://picsum.photos/id/1015/800/400" class="active">
+        <img src="https://picsum.photos/id/1016/800/400">
+        <img src="https://picsum.photos/id/1025/800/400">
+        <img src="https://picsum.photos/id/1035/800/400">
+        <img src="https://picsum.photos/id/1045/800/400">
+
+        <button class="nav-btn prev" onclick="prevSlide()">❮</button>
+        <button class="nav-btn next" onclick="nextSlide()">❯</button>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 | Dynamic Website Project
+</footer>
+
+<script>
+    // Dynamic Greeting & Time
+    function updateDynamicContent() {
+        const now = new Date();
+        const hours = now.getHours();
+        let greeting;
+
+        if (hours < 12) greeting = "Good Morning 🌅";
+        else if (hours < 18) greeting = "Good Afternoon ☀️";
+        else greeting = "Good Evening 🌙";
+
+        document.getElementById("dynamicContent").innerHTML =
+            `${greeting}<br>Current Time: ${now.toLocaleTimeString()}`;
+    }
+
+    updateDynamicContent();
+
+    // Carousel Logic
+    let index = 0;
+    const slides = document.querySelectorAll(".carousel img");
+
+    function showSlide(i) {
+        slides.forEach(slide => slide.classList.remove("active"));
+        slides[i].classList.add("active");
+    }
+
+    function nextSlide() {
+        index = (index + 1) % slides.length;
+        showSlide(index);
+    }
+
+    function prevSlide() {
+        index = (index - 1 + slides.length) % slides.length;
+        showSlide(index);
+    }
+
+    // Auto-slide every 3 seconds
+    setInterval(nextSlide, 3000);
+</script>
+
+</body>
+</html>
